@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오사카·나라 3박 4일 여행 플래너</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6fc;--card:#fff;--ink:#1c3a52;--mut:#5b7a92;--line:#cfe3f1;--br:#0a8fc9;--br2:#0b6a99;--soft:#dff0fb;--ac:#0b86bf;--acs:#cfeaf9;--onac:#fff;--ok:#10b981;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c28;--card:#162838;--ink:#e4f1fa;--mut:#95b2c6;--line:#26425a;--br:#5cc8f5;--br2:#2a7fae;--soft:#1d3a52;--ac:#4cc3f5;--acs:#1d3a52;--onac:#06243a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1c28;--card:#162838;--ink:#e4f1fa;--mut:#95b2c6;--line:#26425a;--br:#5cc8f5;--br2:#2a7fae;--soft:#1d3a52;--ac:#4cc3f5;--acs:#1d3a52;--onac:#06243a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Gowun Dodum","Noto Sans KR",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px}
+.w{max-width:760px;margin:0 auto}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{font-size:15px;margin:0;font-weight:800;color:var(--br2)}
+header small{color:var(--mut);font-size:11px}
+.dd{background:var(--ac);color:var(--onac);font-weight:800;border-radius:99px;padding:4px 12px;font-size:13px;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 4px;max-width:760px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:12px;padding:8px 12px;font:700 13px inherit;font-family:inherit;cursor:pointer;position:relative}
+nav button.on{background:var(--br2);color:#fff;border-color:var(--br2)}
+nav button i{position:absolute;top:-4px;right:-3px;background:var(--ac);color:var(--onac);font-style:normal;font-size:9px;border-radius:99px;padding:0 5px}
+main{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.hero{background:linear-gradient(135deg,#0d5c85,#2aa5d8);color:#fff;border-radius:20px;padding:16px;margin-bottom:12px}
+.hero h2{margin:0 0 2px;font-size:18px}.hero p{margin:0;font-size:12px;opacity:.85}
+.hero .tt{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+.hero .tt span{background:rgba(255,255,255,.15);border-radius:99px;padding:3px 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.box h3{margin:0 0 8px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{background:var(--soft);color:var(--br2);text-decoration:none;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:700}
+:root[data-theme="dark"] .chips a{color:var(--br)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chips a{color:var(--br)}}
+.chips a small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+.note{font-size:11px;color:var(--mut);margin:8px 0 0}
+.ev{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--br);border-radius:16px;padding:12px;margin-bottom:10px}
+.ev.now{border-left-color:var(--ac);box-shadow:0 0 0 2px var(--acs)}
+.ev.done{opacity:.55}.ev.done h4{text-decoration:line-through}
+.eh{display:flex;gap:10px;align-items:flex-start}
+.eh input{width:20px;height:20px;margin-top:2px;accent-color:var(--br)}
+.et{flex:1;min-width:0}.tm{font:700 12px monospace;color:var(--br)}
+.nb{background:var(--ac);color:var(--onac);border-radius:99px;font-size:10px;padding:1px 7px;margin-left:4px}
+h4{margin:2px 0 0;font-size:14px;line-height:1.4}
+.cs{font-size:11px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 7px;max-width:36%;text-align:right}
+.ds{margin:8px 0 4px;font-size:13px;color:var(--mut)}.tr{margin:0;font-size:12px;color:var(--br);font-weight:700}
+details{margin-top:8px}summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--br2);padding:6px 0}
+:root[data-theme="dark"] summary{color:var(--br)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) summary{color:var(--br)}}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fg label{font-size:11px;font-weight:700;color:var(--mut);display:block}
+.fg .f{grid-column:1/-1}
+input[type=text],input[type=number],textarea{width:100%;margin-top:3px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 9px;font:13px inherit;font-family:inherit}
+textarea{resize:vertical}
+.sum{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.sum b{color:var(--ac)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:linear-gradient(90deg,var(--br),var(--ok));width:0;transition:width .25s}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:6px;background:var(--bg)}
+.ck input{width:18px;height:18px;margin-top:2px;accent-color:var(--br)}
+.ck.done b{text-decoration:line-through;color:var(--mut)}
+.ck b{font-size:13px}.ck p{margin:2px 0 0;font-size:11px;color:var(--mut)}
+.ck em{font-style:normal;font-size:10px;background:var(--soft);color:var(--br2);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:700}
+.ck .x{margin-left:auto;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer}
+.row{display:flex;gap:6px}.row input{margin:0}
+.btn{border:0;background:var(--br2);color:#fff;border-radius:10px;padding:8px 14px;font:700 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.btn.g{background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+th{color:var(--mut);font-weight:700}
+.big{font-size:20px;font-weight:800;color:var(--ac)}
+header h1,.hero h2,.box h3,h4,summary,.btn,nav button,.dd,.nb,.big,.tm{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400}
+.ev,.box,.ck,.hero,input[type=text],input[type=number],textarea{border-radius:22px}
+input[type=text],input[type=number],textarea{border-radius:14px}
+.chips a{border-radius:99px}
+.sh{overflow-x:auto}.sh table{min-width:640px;font-size:12px}.sh input[type=number]{width:82px;margin:0;padding:4px 6px;text-align:right;border-radius:8px}.sh .l{text-align:left}.sh th,.sh td{text-align:center}.sh td.l{text-align:left}.sh .dh td{background:var(--soft);font-weight:700;text-align:left;color:var(--ink)}.sh .st td{font-weight:700;background:var(--bg)}.sh tr.done td{opacity:.5}
+.mp{display:inline-block;margin-left:6px;background:var(--soft);color:var(--ink);border-radius:99px;padding:2px 10px;font-size:12px;text-decoration:none;font-family:"Jua",sans-serif}
+select{font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="w"><div><h1>🇯🇵 오사카·나라 3박 4일</h1><small>2027.01.05(화) ~ 01.08(금) · 4인 · 청주(CJJ) 출발<span id="sy"></span></small></div><span class="dd" id="dd"></span></div></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+const START=new Date(2027,0,5);
+const D=[
+{t:'Day 1',d:'1/5 (화)',s:'청주 출발 → 난바 → 덴덴타운 → 도톤보리',
+near:[['에비스바시스지','도톤보리 아케이드 상점가'],['호젠지 요코초','옛 골목 분위기'],['도구야스지 상점가','주방용품 거리'],['난바 야사카 신사','대형 사자머리 무대']],
+ev:[
+['07:55-09:55','🛂','청주공항 도착 · 출국 수속','출발 2시간 전 도착. 위탁 수하물, 보조배터리(기내 반입) 확인 후 출국 심사.','개별 청주공항 집결','사전 고정비',0,'약 2시간','여권, 모바일 탑승권, Visit Japan Web QR','보조배터리(기내), 엔화, 트래블카드','줄이 길면 셀프 체크인 키오스크 이용'],
+['09:55-11:40','✈️','트리니티항공 CJJ → KIX','약 1시간 45분 비행. 착륙 직후 eSIM 활성화, 입국용 QR 준비.','트리니티항공 직항','왕복 497,550원',0,'1시간 45분','eSIM QR, VJW QR 캡처','목베개, 얇은 겉옷','지연 시 라피트 예매 시간 변경 또는 공항급행으로 전환'],
+['12:00-13:15','🚆','입국 수속 · 간사이공항 → 난카이 난바역','라피트 특급(약 35분, 4명 지정석, 캐리어 보관대) 추천. 대기 길면 공항급행(970엔, 약 45분).','난카이 라피트 (온라인 예매 추천)','약 1,200~1,410엔',1410,'약 1시간 15분','라피트 QR 티켓','ICOCA, 입국 QR','라피트 만석/지연이면 공항급행(970엔)'],
+['13:30-15:00','🧳','난바역 코인라커 · 난바 산책','체크인(15시) 전까지 난카이 난바역 대형 코인라커에 캐리어 보관 후 난바 일대 구경.','난카이 난바역 도보','라커 약 700~900엔 (1/N)',200,'약 1시간 30분','라커 결제용 ICOCA/동전','라커 번호 사진 찍기','라커 만석이면 난바역 다른 라커 또는 숙소에 얼리 짐 맡기기 문의'],
+['15:00-17:30','🤖','닛폰바시 숙소 체크인 · 덴덴타운 오타로드','라커 짐 회수 후 숙소 입실. 바로 앞 오타로드에서 피규어·굿즈·가챠 쇼핑.','숙소 인근 도보','개인 쇼핑 예산',0,'약 2시간 30분','체크인 안내문 캡처, 키박스 번호','여권(텍스프리용)','비 오면 숙소 휴식 후 실내 굿즈숍 위주로'],
+['18:00-21:00','🌃','도톤보리 야경','도톤보리 일대 구경과 인증샷.','도보 (숙소까지 도보권)','도보 이동 (0원)',0,'약 3시간','-','현금, 따뜻한 겉옷','비 오면 아케이드 상점가 위주로 구경']
+]},
+{t:'Day 2',d:'1/6 (수)',s:'나라 사슴공원 → 파르코·오렌지 스트리트 → 스키야키',
+near:[['도다이지','대불'],['가스가타이샤','돌·청동 등롱'],['고후쿠지','오층탑'],['나라마치 골목','옛 거리 산책'],['아메리카무라','신사이바시 인근'],['다이마루 신사이바시','백화점']],
+ev:[
+['10:00-13:30','🦌','나라 사슴공원 산책','긴테쓰 닛폰바시역에서 급행 직통(약 40분). 무료인 나라공원에서 사슴 센베이(사슴 먹이, 200엔) 체험.','긴테쓰 나라선 급행 (680엔)','교통 680 + 센베이 200엔',880,'약 3시간 30분','긴테쓰 급행 방향 확인','잔돈(센베이 200엔), 물티슈','비·추위 심하면 나라 대신 우메다·난바 실내 쇼핑으로 변경'],
+['13:30-14:30','🚇','긴테쓰나라 → 신사이바시 복귀','긴테쓰 급행으로 닛폰바시/난바 복귀 후 신사이바시로 이동.','긴테쓰 + 지하철','약 680~870엔',870,'약 1시간','ICOCA 잔액 확인','-','난바에서 도보로 신사이바시 이동'],
+['14:30-16:30','🛍️','파르코 신사이바시 신년 세일 · 캐릭터 스토어','1월 초 바겐세일 패션 + 치이카와·짱구·산리오·지브리 스토어.','신사이바시역 직결','개인 쇼핑 예산',0,'약 2시간','쇼핑 리스트','여권(텍스프리), 에코백','대기 길면 다이마루 신사이바시나 상점가로'],
+['16:30-18:30','🧥','오렌지 스트리트 산책','호리에 편집숍·스트릿 브랜드·소품숍 구경.','도보','도보 이동 (0원)',0,'약 2시간','매장 영업시간 확인','-','비 오면 신사이바시 지하상가·아케이드 위주로'],
+['18:30-21:00','🌙','자유 시간 · 귀가','일정 미정. 신사이바시~도톤보리 일대를 자유롭게 둘러보고 귀가.','도보','도보 이동 (0원)',0,'약 2시간 30분','-','현금','피곤하면 바로 숙소 복귀']
+]},
+{t:'Day 3',d:'1/7 (목)',s:'해유관 → 기타하마 카페 → 우메다 공중정원 야경',
+near:[['덴포잔 대관람차','해유관 바로 옆'],['레고랜드 디스커버리 센터','덴포잔 마켓플레이스'],['나카노시마 공원','기타하마 인근 강변'],['오사카 중앙공회당','붉은 벽돌 건축'],['헵파이브 대관람차','우메다'],['요도바시 카메라 우메다','전자제품·약']],
+ev:[
+['10:00-13:30','🐋','해유관(가이유칸) 관람','주오선 오사카코역 하차. 시간 지정 QR로 입장(고래상어, 기프트숍) 후 덴포잔 마켓플레이스 구경.','오사카 메트로 주오선 (290엔)','교통 290 + 입장 2,700엔',2990,'약 3시간 30분','시간 지정 QR 티켓 (사전 예매)','얇은 겉옷, 보조배터리','시간을 놓치면 현장 변경 문의, 대안은 덴포잔 대관람차'],
+['14:00-16:30','🌉','기타하마·나카노시마 강변 산책','오사카코역에서 환승해 기타하마역. 나카노시마 강변 산책.','오사카 메트로 (240엔)','교통 240엔',240,'약 2시간 30분','-','따뜻한 겉옷','비 오면 우메다 쪽 실내 쇼핑몰로 이동'],
+['17:00-20:00','🌃','우메다 스카이빌딩 공중정원 야경','일몰~야경 시간대 전망대. 주유패스 대신 개별 티켓.','오사카 메트로 + 도보 (240엔)','교통 240 + 입장 2,000엔',2240,'약 3시간','입장권 (온라인/현장), 일몰 시간 확인','목도리, 장갑 (전망대 바람)','날씨 나쁘면 헵파이브 대관람차 또는 그란프론트 실내로'],
+['20:30-22:30','🌙','난바 복귀 · 마지막 밤','미도스지선으로 난바 복귀. 마지막 밤 일정은 미정.','오사카 메트로 미도스지선 (240엔)','교통 240엔',240,'약 2시간','-','현금','피곤하면 바로 숙소 복귀']
+]},
+{t:'Day 4',d:'1/8 (금)',s:'체크아웃 → 한큐 백화점 → 면세점 · 귀국',
+near:[['한큐 백화점 우메다 본점','백화점 쇼핑'],['헵파이브','우메다'],['그란프론트 오사카','쇼핑·식당'],['린쿠 프리미엄 아울렛','공항 인근 (선택)']],
+ev:[
+['10:00-13:00','🎁','체크아웃 · 코인라커 · 한큐 백화점 우메다','퇴실 후 난바역 코인라커에 짐 보관. 한큐 백화점 우메다에서 선물·손수건 쇼핑.','미도스지선 왕복 (480엔)','교통 480엔 + 선물',480,'약 3시간','체크아웃 시간, 열쇠 반납 방식 확인','여권(텍스프리), 쇼핑백','한큐 줄 길면 한신/다이마루 우메다로'],
+['13:30-14:30','🚆','난바역 짐 찾기 → 간사이공항 이동','캐리어 회수 후 난카이선(라피트/공항급행)으로 공항 이동.','난카이선 라피트/공항급행','약 970~1,410엔',1410,'약 1시간','라피트 티켓 또는 ICOCA','캐리어, 라커 번호 사진','라피트를 놓치면 공항급행'],
+['14:30-18:00','🪙','린쿠 아울렛(선택) 또는 공항 면세 · ICOCA 정산','마지막 쇼핑. 편의점에서 ICOCA 잔액 소진, 실물 카드는 창구 반납 시 보증금 500엔 환불.','공항 내 이동','개인 면세 쇼핑',0,'약 3시간','수속 마감 시간 확인 (2시간 전 권장)','남은 ICOCA, 면세 한도 확인','시간 부족하면 린쿠 빼고 공항 내 쇼핑만'],
+['20:00-21:50','🛬','에어로케이 KIX → CJJ 귀국','20:00경 탑승 후 청주공항 도착, 해산.','에어로케이 직항','사전 고정비',0,'약 1시간 50분','여권, 모바일 탑승권','면세품 반입 규정 확인','지연 시 항공사 공지 확인']
+]}];
+const CK={
+ tasks:[['t1','해유관 시간 지정 E-티켓 4장 예매','방문 1~2주 전 공식 홈페이지/클룩, 3일 차 오전','출발 1~2주 전'],['t2','난카이 라피트 온라인 예매','현장가보다 저렴(약 1,200~1,410엔), 4명 나란히 지정석','교통'],['t3','도시락 eSIM 구매 · QR 등록 (인당 11,000원)','출국 전 등록, 착륙 후 로밍 끄기','통신'],['t4','해외 여행자보험 4인 가입 (인당 12,000원)','대표 1명이 묶음 가입','보험'],['t6','Visit Japan Web 4명분 등록 · QR 저장','입국·세관 통합 QR, 숙소 영문 주소 입력','입국 필수'],['t7','에어비앤비 체크인 안내문 오프라인 캡처','영문 주소, 키박스 번호를 단톡방에 공유','숙소']],
+ pack:[['p1','여권 4명분 (유효기간 6개월 이상)','집에서 나서기 전 실물 재확인','필수'],['p2','엔화 현금 (4인 총 14만~16만엔)','센베이, 코인라커, 쇼핑, ICOCA 충전','환전'],['p3','트래블카드 · 모바일 ICOCA 설정','ICOCA 1인 5,000~6,000엔 충전 (안드로이드는 공항 실물)','결제'],['p4','개인 세면도구 (칫솔, 치약, 폼클렌징)','에어비앤비는 일회용품 미제공이 많음','숙소'],['p5','110V 돼지코 어댑터 4개 · 멀티탭','4명 동시 충전용','전자기기'],['p6','보조배터리 (기내 소지)','위탁 수하물 반입 금지','규정']]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={e:{},c:{},x:[],p:4,r:829.33,rd:'2026.12.1 기준',shop:{},pay:{},info:{},mem:['멤버1','멤버2','멤버3','멤버4']};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('osaka27')||'{}'))}catch(e){}
+const lsSave=()=>{try{localStorage.setItem('osaka27',JSON.stringify(S))}catch(e){}};
+let ref=null,ready=false,ex=false,busy=false,again=false,tm=0;
+const save=()=>{lsSave();clearTimeout(tm);tm=setTimeout(push,800)};
+const get=(id,f,d)=>(S.e[id]&&S.e[id][f]!==undefined)?S.e[id][f]:d;
+const now=new Date(),di=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-START)/864e5);
+const TODAY=di>=0&&di<=3?di:-1;
+let tab=TODAY>=0?TODAY:0,resetArm=false;
+$('#dd').textContent=di<0?'D-'+(-di):di<=3?'여행 '+(di+1)+'일차':'여행 끝 🎉';
+const yen=n=>'¥'+Math.round(n).toLocaleString('ko-KR');
+const num=v=>parseInt(v,10)||0;
+function dayTotal(i){let est=0,act=0;D[i].ev.forEach((e,j)=>{const id=i+'-'+j,a=get(id,'act','');est+=num(get(id,'est',e[6]));act+=a===''?num(get(id,'est',e[6])):num(a)});return{est,act}}
+function nav(){$('#nav').innerHTML=D.map((d,i)=>`<button data-t="${i}" class="${tab===i?'on':''}">${d.t} · ${d.d.split(' ')[0]}${i===TODAY?'<i>오늘</i>':''}</button>`).join('')+`<button data-t="c" class="${tab==='c'?'on':''}">✅ 체크리스트</button><button data-t="s" class="${tab==='s'?'on':''}">📊 시트</button><button data-t="b" class="${tab==='b'?'on':''}">💴 비용</button><button data-t="f" class="${tab==='f'?'on':''}">💱 환율</button><button data-t="p" class="${tab==='p'?'on':''}">🧾 정산</button><button data-t="h" class="${tab==='h'?'on':''}">🛍 쇼핑</button><button data-t="i" class="${tab==='i'?'on':''}">ℹ️ 정보</button>`}
+function fld(id,f,label,def,cls,type){const v=esc(get(id,f,def));return type==='ta'?`<label class="f">${label}<textarea data-f="${f}" rows="2">${v}</textarea></label>`:`<label class="${cls||''}">${label}<input data-f="${f}" type="${type||'text'}" value="${v}" ${type==='number'?'inputmode="numeric"':''}></label>`}
+function curIdx(i){if(i!==TODAY)return -1;const m=now.getHours()*60+now.getMinutes();let c=-1;D[i].ev.forEach((e,j)=>{const[h,mi]=e[0].slice(0,5).split(':');if(+h*60+ +mi<=m)c=j});return c}
+function dayView(i){const d=D[i],cur=curIdx(i);
+return `<div class="hero"><h2>${d.t} · ${d.d}</h2><p>${d.s}</p><div class="tt"><span>${i===TODAY?'📍 오늘 일정':di<0?'D-'+(-di+i):'여행 일정'}</span><span>일정 ${d.ev.length}개</span></div></div>
+<div class="box"><h3>📍 주변에 이런 곳도 있어요</h3><div class="chips">${d.near.map(n=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[0]+' 오사카')}">${n[0]}<small>${n[1]}</small></a>`).join('')}</div><p class="note">탭하면 지도로 열려요. 영업시간·휴무는 가기 전에 확인하세요(1월 초는 휴무가 많아요).</p></div>
+<div class="box"><div class="sum"><span>이 날 1인 비용</span><span id="tot"></span></div></div>`+
+d.ev.map((e,j)=>{const id=i+'-'+j,done=get(id,'done',false);
+return `<article class="ev${done?' done':''}${j===cur?' now':''}" data-id="${id}"><div class="eh"><input type="checkbox" class="dn" ${done?'checked':''} aria-label="완료"><div class="et"><span class="tm">${e[0]}</span>${j===cur?'<span class="nb">지금</span>':''}<h4>${e[1]} ${e[2]}</h4></div><span class="cs">${e[5]}</span></div><p class="ds">${e[3]}</p><p class="tr">🧭 ${e[4]} <a class="mp" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(get(id,'place',MQ[id])||e[2])}">🗺 길찾기</a></p>
+<details><summary>✏️ 소요시간 · 준비물 · 대체 플랜 · 비용 작성</summary><div class="fg">${fld(id,'dur','⏱ 소요시간',e[7])}${fld(id,'est','예상 비용 (¥/인)',e[6],'','number')}${fld(id,'act','실제 쓴 비용 (¥/인)','','','number')}<span></span>${fld(id,'need','📋 필요한 것 (예약·티켓·서류)',e[8],'','ta')}${fld(id,'bring','🎒 챙겨야 할 것',e[9],'','ta')}${fld(id,'plan','🔁 대체 플랜',e[10],'','ta')}${fld(id,'memo','📝 메모','','','ta')}${fld(id,'place','🗺 길찾기 장소 (지도 검색어)',MQ[id]||'','f','text')}</div></details></article>`}).join('')}
+function totals(){const el=$('#tot');if(!el||typeof tab!=='number')return;const t=dayTotal(tab);el.innerHTML=`예상 ${yen(t.est)} · <b>실제 ${yen(t.act)}</b>`}
+function ckView(){const all=[...CK.tasks,...CK.pack,...S.x.map(x=>[x.id,x.t,'','내가 추가'])],n=all.filter(a=>S.c[a[0]]).length,p=Math.round(n/all.length*100);
+const g=(title,items,custom)=>`<div class="box"><h3>${title}</h3>${items.map(a=>`<label class="ck${S.c[a[0]]?' done':''}"><input type="checkbox" data-c="${a[0]}" ${S.c[a[0]]?'checked':''}><div><b>${esc(a[1])}</b><em>${a[3]}</em>${a[2]?`<p>${a[2]}</p>`:''}</div>${custom?`<button class="x" data-x="${a[0]}" aria-label="삭제">×</button>`:''}</label>`).join('')}</div>`;
+return `<div class="box"><div class="sum"><span>준비 진행률</span><span class="big">${p}%</span></div><div class="bar"><div style="width:${p}%"></div></div><div class="sum"><span style="color:var(--mut);font-weight:500;font-size:12px">${n} / ${all.length} 완료 · 이 기기에 자동 저장</span><button class="btn g" data-reset>${resetArm?'정말 초기화? (한 번 더)':'초기화'}</button></div></div>
+${g('📅 출국 전 예약 · 할 일',CK.tasks)}${g('🧳 짐 싸기 · 준비물',CK.pack)}
+<div class="box"><h3>➕ 직접 추가</h3><div class="row"><input type="text" id="addt" placeholder="예: 핫팩, 우산, 보조 환전"><button class="btn" data-add>추가</button></div></div>${S.x.length?g('🙋 내가 추가한 항목',S.x.map(x=>[x.id,x.t,'','내가 추가']),true):''}`}
+function budView(){let te=0,ta=0;const rows=D.map((d,i)=>{const t=dayTotal(i);te+=t.est;ta+=t.act;return `<tr><td>${d.t}</td><td>${yen(t.est)}</td><td>${yen(t.act)}</td><td>${yen(t.act*S.p)}</td></tr>`}).join('');
+return `<div class="box"><div class="sum"><span>인원</span><input type="number" id="ppl" value="${S.p}" min="1" max="8" style="width:70px;margin:0;text-align:center"></div></div>
+<div class="box"><h3>💴 현지 비용 (일정에 적은 금액 합계)</h3><table><tr><th>일차</th><th>예상/인</th><th>실제/인</th><th>${S.p}인 합계</th></tr>${rows}<tr><td><b>합계</b></td><td><b>${yen(te)}</b></td><td><b>${yen(ta)}</b></td><td><b>${yen(ta*S.p)}</b></td></tr></table><p class="note">1인 실제 합계 약 ${Math.round(ta*S.r/100).toLocaleString('ko-KR')}원 (100엔=${S.r}원 기준 · 환율 탭에서 수정)</p><p class="note">일정 카드의 “실제 쓴 비용”을 비워 두면 예상 비용으로 계산돼요. 쇼핑은 일정마다 직접 입력하세요.</p></div>
+<div class="box"><h3>🧾 사전 예산 요약 (원)</h3><table><tr><td>사전 고정비 (항공·숙소·eSIM·보험)</td><td>1인 622,195</td></tr><tr><td>현지 필수비 (교통·입장)</td><td>1인 95,000</td></tr><tr><td><b>쇼핑 40만 포함 총예산 (식비 제외)</b></td><td><b>1인 1,117,195 / 4인 4,468,780</b></td></tr></table><p class="note">숙소: 닛폰바시 독채 에어비앤비 4인 406,580원 · 교통: ICOCA 충전식(주유패스 X)</p></div>`}
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+function fxView(){const r=S.r,L='style="text-decoration:none;display:flex;align-items:center" target="_blank" rel="noopener"';return `<div class="hero"><h2>💱 엔화 환율 계산기</h2><p>100엔 = ${r}원 · ${S.rd}</p></div>
+<div class="box"><h3>환율 (100엔당 원)</h3><input type="number" id="fxr" value="${r}" step="0.01" inputmode="decimal"><div class="row" style="margin-top:8px"><a class="btn" ${L} href="https://search.naver.com/search.naver?query=%EC%97%94%ED%99%94+%ED%99%98%EC%9C%A8">네이버에서 실시간 환율 보기</a><a class="btn g" ${L} href="https://www.google.com/search?q=100%EC%97%94+%EC%9B%90">구글</a></div><p class="note">이 페이지는 외부 사이트에서 환율을 자동으로 가져올 수 없어요. 위 버튼으로 지금 환율을 확인하고 칸에 입력하면 아래 계산과 비용 탭이 그 환율로 바뀌어요. 처음 값은 2026.12.1 원/엔 재정환율(약 829원)이에요. 실제 환전·카드 결제는 수수료와 우대율에 따라 달라요.</p></div>
+<div class="box"><h3>엔 → 원</h3><input type="number" id="fxy" placeholder="엔 입력" inputmode="decimal"><p class="big" id="fxk" style="margin:8px 0">0원</p><div class="chips">${[500,1000,5000,10000,50000].map(v=>`<a href="#" data-q="${v}">¥${v.toLocaleString('ko-KR')}<small>${fmt(v*r/100)}원</small></a>`).join('')}</div></div>
+<div class="box"><h3>원 → 엔</h3><input type="number" id="fxw" placeholder="원 입력" inputmode="decimal"><p class="big" id="fxj" style="margin:8px 0 0">¥0</p></div>`}
+function sheetView(){let rows='';D.forEach((d,i)=>{rows+=`<tr class="dh"><td colspan="7">${d.t} · ${d.d} — ${d.s}</td></tr>`;d.ev.forEach((e,j)=>{const id=i+'-'+j,dn=get(id,'done',false);rows+=`<tr data-id="${id}"${dn?' class="done"':''}><td>${d.d.split(' ')[0]}</td><td>${e[0]}</td><td class="l">${e[1]} ${e[2]}</td><td>${esc(get(id,'dur',e[7]))}</td><td><input type="number" data-f="est" value="${esc(get(id,'est',e[6]))}" inputmode="numeric"></td><td><input type="number" data-f="act" value="${esc(get(id,'act',''))}" inputmode="numeric"></td><td><input type="checkbox" class="dn" ${dn?'checked':''}></td></tr>`});rows+=`<tr class="st"><td colspan="4">${d.t} 소계 (1인)</td><td id="se${i}"></td><td id="sa${i}"></td><td></td></tr>`});
+return `<div class="box"><div class="sum"><span>📊 한눈에 보는 시트</span></div><p class="note" style="margin:2px 0 8px">비용 칸을 눌러 바로 고칠 수 있고, 일정 탭과 같이 바뀌어요. 실제 칸을 비우면 예상으로 계산해요.</p><div class="sh"><table><thead><tr><th>날짜</th><th>시간</th><th>항목</th><th>소요</th><th>예상 ¥</th><th>실제 ¥</th><th>✓</th></tr></thead><tbody>${rows}</tbody></table></div></div><div class="box" id="sgt"></div>`}
+function sheetTot(){let te=0,ta=0;D.forEach((d,i)=>{const t=dayTotal(i);te+=t.est;ta+=t.act;$('#se'+i).textContent=yen(t.est);$('#sa'+i).textContent=yen(t.act)});const g=$('#sgt');if(g)g.innerHTML=`<div class="sum"><span>총 예상 (1인)</span><span>${yen(te)}</span></div><div class="sum" style="margin-top:6px"><span>총 금액 (1인)</span><b>${yen(ta)} ≈ ${fmt(ta*S.r/100)}원</b></div><div class="sum" style="margin-top:6px"><span>${S.p}인 총 금액</span><b class="big" style="font-size:18px">${yen(ta*S.p)} ≈ ${fmt(ta*S.p*S.r/100)}원</b></div><p class="note">환율 100엔=${S.r}원 기준 · 식비와 쇼핑은 포함되지 않아요.</p>`}
+const MQ={'0-0':'청주국제공항','0-1':'간사이국제공항','0-2':'난카이 난바역','0-3':'난카이 난바역','0-4':'덴덴타운 오타로드','0-5':'도톤보리','1-0':'나라공원','1-1':'신사이바시역','1-2':'파르코 신사이바시','1-3':'오렌지 스트리트 호리에','1-4':'신사이바시스지 상점가','2-0':'가이유칸 오사카','2-1':'기타하마역','2-2':'우메다 스카이빌딩 공중정원','2-3':'난바역','3-0':'한큐 백화점 우메다 본점','3-1':'간사이국제공항','3-2':'린쿠 프리미엄 아울렛','3-3':'간사이국제공항'};
+function infoView(){const I=S.info,F=[['hn','🏠 숙소 이름'],['ha','📮 숙소 영문 주소'],['hk','🔑 체크인 · 키박스 안내'],['f1','✈️ 가는 편 (편명·시간)'],['f2','✈️ 오는 편 (편명·시간)'],['wf','📶 와이파이 / eSIM'],['em','☎️ 우리 연락처 (이름: 번호)']];return `<div class="hero"><h2>ℹ️ 필수 정보</h2><p>여행 정보를 한곳에 모아두는 카드</p></div><div class="box"><div class="fg">${F.map(f=>`<label class="f">${f[1]}<textarea data-info="${f[0]}" rows="2">${esc(I[f[0]]||'')}</textarea></label>`).join('')}</div><p class="note">여권번호·카드번호처럼 민감한 정보는 적지 마세요. 공유한 사람 모두에게 보여요.</p></div><div class="box"><h3>🚨 긴급 연락처</h3><table><tr><td>일본 경찰</td><td>110</td></tr><tr><td>구급 · 화재</td><td>119</td></tr><tr><td>영사콜센터 (24시간)</td><td>+82-2-3210-0404</td></tr></table></div>`}
+function shopView(){const L=Object.entries(S.shop).filter(([k,v])=>!v.del),tot=L.reduce((s,[k,v])=>s+num(v.p),0);return `<div class="box"><h3>➕ 살 것 추가</h3><input type="text" id="sn" placeholder="상품 이름"><div class="row" style="margin-top:6px"><input type="number" id="sp" placeholder="예상 가격 ¥" inputmode="numeric"><input type="text" id="sw" placeholder="어디서"><button class="btn" data-shopadd>추가</button></div></div><div class="box"><div class="sum"><span>🛍 쇼핑 리스트 ${L.filter(x=>x[1].done).length}/${L.length}</span><b>${yen(tot)} ≈ ${fmt(tot*S.r/100)}원</b></div><div style="margin-top:8px">${L.map(([k,v])=>`<label class="ck${v.done?' done':''}"><input type="checkbox" data-sd="${k}" ${v.done?'checked':''}><div><b>${esc(v.t)}</b>${v.w?`<em>${esc(v.w)}</em>`:''}<p>${v.p?yen(num(v.p)):'가격 미정'}</p></div><button class="x" data-sdel="${k}" aria-label="삭제">×</button></label>`).join('')||'<p class="note">아직 없어요. 사고 싶은 걸 추가해 보세요.</p>'}</div></div>`}
+function settle(){const n=S.mem.length,pay=Object.values(S.pay).filter(p=>!p.del),tot=pay.reduce((s,p)=>s+num(p.a),0),sh=tot/n,paid=S.mem.map((_,i)=>pay.filter(p=>p.w===i).reduce((s,p)=>s+num(p.a),0)),bal=paid.map(v=>v-sh),cr=[],dr=[];bal.forEach((b,i)=>{if(b>.5)cr.push([i,b]);else if(b<-.5)dr.push([i,-b])});const tr=[];let a=0,b=0;while(a<cr.length&&b<dr.length){const m=Math.min(cr[a][1],dr[b][1]);tr.push([dr[b][0],cr[a][0],m]);cr[a][1]-=m;dr[b][1]-=m;if(cr[a][1]<.5)a++;if(dr[b][1]<.5)b++}return{tot,sh,paid,bal,tr}}
+function payView(){const r=settle(),P=Object.entries(S.pay).filter(([k,v])=>!v.del);return `<div class="box"><h3>👥 멤버 이름</h3><div class="row" style="flex-wrap:wrap">${S.mem.map((m,i)=>`<input type="text" data-mem="${i}" value="${esc(m)}" style="flex:1;min-width:70px;margin:0">`).join('')}</div></div><div class="box"><h3>➕ 쓴 돈 기록</h3><input type="text" id="pm" placeholder="어디에 썼나요 (예: 라피트, 입장권)"><div class="row" style="margin-top:6px"><input type="number" id="pa" placeholder="금액 ¥" inputmode="numeric"><select id="pw" style="border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:0 8px;font-family:inherit">${S.mem.map((m,i)=>`<option value="${i}">${esc(m)}</option>`).join('')}</select><button class="btn" data-payadd>추가</button></div><p class="note">낸 사람을 고르고 금액을 적으면, 전체를 똑같이 나눠 계산해요.</p></div><div class="box"><div class="sum"><span>총 사용</span><b>${yen(r.tot)} ≈ ${fmt(r.tot*S.r/100)}원</b></div><div class="sum" style="margin-top:4px"><span>1인당</span><span>${yen(r.sh)}</span></div><table style="margin-top:8px"><tr><th>이름</th><th>낸 돈</th><th>정산</th></tr>${S.mem.map((m,i)=>`<tr><td>${esc(m)}</td><td>${yen(r.paid[i])}</td><td>${r.bal[i]>=0?'+':''}${yen(r.bal[i])}</td></tr>`).join('')}</table><h3 style="margin-top:12px">💸 이렇게 보내면 끝</h3>${r.tr.map(t=>`<p style="margin:4px 0">${esc(S.mem[t[0]])} → ${esc(S.mem[t[1]])} <b>${yen(t[2])}</b> ≈ ${fmt(t[2]*S.r/100)}원</p>`).join('')||'<p class="note">정산할 금액이 없어요.</p>'}</div><div class="box"><h3>🧾 기록</h3>${P.map(([k,v])=>`<div class="ck"><div><b>${esc(v.m)}</b><p>${esc(S.mem[v.w]||'?')} · ${yen(num(v.a))}</p></div><button class="x" data-pdel="${k}" aria-label="삭제">×</button></div>`).join('')||'<p class="note">기록이 없어요.</p>'}</div>`}
+function render(){nav();$('#app').innerHTML=typeof tab==='number'?dayView(tab):tab==='c'?ckView():tab==='s'?sheetView():tab==='f'?fxView():tab==='p'?payView():tab==='h'?shopView():tab==='i'?infoView():budView();totals();if(tab==='s')sheetTot()}
+document.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){e.preventDefault();$('#fxy').value=q.dataset.q;fxCalc();return}const t=e.target.closest('[data-t]');if(t){tab=isNaN(t.dataset.t)?t.dataset.t:+t.dataset.t;resetArm=false;render();scrollTo(0,0);return}
+if(e.target.closest('[data-reset]')){if(resetArm){Object.keys(S.c).forEach(k=>S.c[k]=false);S.x=[];save();resetArm=false}else resetArm=true;render();return}
+if(e.target.closest('[data-add]')){const v=$('#addt').value.trim();if(v){S.x.push({id:'x'+Date.now(),t:v});save();render()}return}
+const x=e.target.closest('[data-x]');if(x){S.x=S.x.filter(a=>a.id!==x.dataset.x);save();render()}});
+document.addEventListener('change',e=>{const el=e.target;
+if(el.dataset.c){S.c[el.dataset.c]=el.checked;save();render();return}
+if(el.classList.contains('dn')){const a=el.closest('[data-id]'),id=a.dataset.id;(S.e[id]=S.e[id]||{}).done=el.checked;a.classList.toggle('done',el.checked);save();return}
+if(el.id==='ppl'){S.p=Math.min(8,Math.max(1,num(el.value)));save();render()}});
+document.addEventListener('input',e=>{const el=e.target,a=el.closest('[data-id]');if(a&&el.dataset.f){const id=a.dataset.id;(S.e[id]=S.e[id]||{})[el.dataset.f]=el.value;save();totals();if(tab==='s')sheetTot()}});
+function fxCalc(){const fl=v=>parseFloat(v)||0,y=$('#fxy'),w=$('#fxw');if(!y)return;$('#fxk').textContent=fmt(fl(y.value)*S.r/100)+'원';$('#fxj').textContent='¥'+fmt(fl(w.value)/S.r*100);document.querySelectorAll('[data-q]').forEach(a=>{a.querySelector('small').textContent=fmt(a.dataset.q*S.r/100)+'원'})}
+document.addEventListener('input',e=>{const el=e.target;if(el.id==='fxr'){const v=parseFloat(el.value);if(v>0){S.r=v;S.rd='직접 입력';save();const p=document.querySelector('.hero p');if(p)p.textContent='100엔 = '+v+'원 · 직접 입력';fxCalc()}}else if(el.id==='fxy'||el.id==='fxw')fxCalc()});
+const isO=v=>v&&typeof v==='object'&&!Array.isArray(v);
+function mg(a,b){for(const k in b){if(isO(b[k])&&isO(a[k]))mg(a[k],b[k]);else a[k]=b[k]}return a}
+const sy=t=>{const el=$('#sy');if(el)el.textContent=t?' · '+t:''};
+async function push(){if(!ready)return;if(busy){again=true;return}busy=true;try{const d=JSON.parse(JSON.stringify(S));if(ex)await ref.update(d);else{await ref.set(d);ex=true}sy('🟢 공유 중')}catch(e){sy('읽기 전용')}busy=false;if(again){again=false;push()}}
+document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let x;
+if(g('[data-shopadd]')){const t=$('#sn').value.trim();if(t){S.shop['s'+Date.now()]={t,p:$('#sp').value,w:$('#sw').value.trim()};save();render()}return}
+if(x=g('[data-sdel]')){S.shop[x.dataset.sdel].del=true;save();render();return}
+if(g('[data-payadd]')){const m=$('#pm').value.trim(),a=num($('#pa').value);if(m&&a){S.pay['p'+Date.now()]={m,a,w:+$('#pw').value};save();render()}return}
+if(x=g('[data-pdel]')){S.pay[x.dataset.pdel].del=true;save();render()}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.sd){S.shop[el.dataset.sd].done=el.checked;save();render()}});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.info){S.info[el.dataset.info]=el.value;save()}else if(el.dataset.mem){S.mem[+el.dataset.mem]=el.value;save()}});
+(async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use('db');if(!d)return;const r=d.doc('trip/main');r.onSnapshot(s=>{ex=s.exists;if(s.exists){const b=JSON.stringify(S);mg(S,JSON.parse(JSON.stringify(s.data())));if(JSON.stringify(S)!==b){lsSave();const f=document.activeElement;if(!(f&&/INPUT|TEXTAREA|SELECT/.test(f.tagName)))render()}}if(!ready){ref=r;ready=true;sy('🟢 공유 중');if(!s.exists)push()}},()=>sy('오프라인'))}catch(e){}})();
+render();
+</script>
+</body>
+</html>
